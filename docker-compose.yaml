@@ -1,0 +1,27 @@
+services:
+  fastapi:
+    build: app
+    container_name: fastapi-app
+    ports:
+      - "8000:8000"
+    volumes:
+    - ./app:/app 
+    environment:
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY}
+      UPLOAD_DIR: ${UPLOAD_DIR}
+  streamlit:
+    build: ui
+    container_name: streamlit-app
+    ports:
+      - "8501:8501"
+    environment:
+      LLM_API_BASE: ${LLM_API_BASE}
+      LLM_STREAM_PATH: ${LLM_STREAM_PATH}
+  qdrant:
+    image: qdrant/qdrant
+    container_name: qdrant-app
+    ports:
+     - "6333:6333"
+     - "6334:6334"
+    volumes:
+     - "./qdrant_storage:/qdrant/storage:z"
